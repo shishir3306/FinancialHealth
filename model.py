@@ -46,6 +46,8 @@ class StartupModel:
 
         df = pd.read_csv(csv_path)
 
+        self.row_count = len(df)
+
         X = df[FEATURES]
         y = df["success"]
 

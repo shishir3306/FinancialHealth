@@ -22,7 +22,7 @@ def get_model():
             "f1": model.f1
         },
         "importance": model.feature_importance,
-        "rowCount": 20,
+        "rowCount": model.row_count,
         "clusters": {
             "silhouette": 0.72,
             "profiles": [

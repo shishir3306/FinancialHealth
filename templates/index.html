@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Startup Success Lab</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div>
+        <p class="eyebrow">Investor ML Workbench</p>
+        <h1>Startup Success Lab</h1>
+      </div>
+      <nav>
+        <a href="#predict">Predict</a>
+        <a href="#train">Train</a>
+        <a href="#insights">Insights</a>
+        <a href="#data">Data</a>
+      </nav>
+    </aside>
+
+    <main>
+      <section class="topbar">
+        <div>
+          <p class="eyebrow">Based on startup success classification and K-means clustering</p>
+          <h2>Score startups, inspect drivers, and segment investment targets.</h2>
+        </div>
+        <button id="loadSampleButton">Load sample model</button>
+      </section>
+
+      <section class="metrics" id="insights">
+        <article>
+          <span>Accuracy</span>
+          <strong id="accuracy">--</strong>
+        </article>
+        <article>
+          <span>F1 score</span>
+          <strong id="f1">--</strong>
+        </article>
+        <article>
+          <span>Rows trained</span>
+          <strong id="rows">--</strong>
+        </article>
+        <article>
+          <span>K-means silhouette</span>
+          <strong id="silhouette">--</strong>
+        </article>
+      </section>
+
+      <section class="workspace">
+        <div class="panel predict-panel" id="predict">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Single startup</p>
+              <h3>Prediction input</h3>
+            </div>
+            <button id="demoStartupButton" title="Fill demo values">Demo</button>
+          </div>
+          <form id="predictForm" class="feature-grid"></form>
+          <button class="primary" id="predictButton">Predict success</button>
+        </div>
+
+        <div class="panel result-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Model output</p>
+              <h3>Investment signal</h3>
+            </div>
+          </div>
+          <div class="score-ring">
+            <div>
+              <span id="score">--</span>
+              <small>success probability</small>
+            </div>
+          </div>
+          <div class="result-meta">
+            <p>Decision: <strong id="decision">--</strong></p>
+            <p>Nearest cluster: <strong id="cluster">--</strong></p>
+          </div>
+          <div>
+            <h4>Top contribution drivers</h4>
+            <div id="contributions" class="bars"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="workspace two-column">
+        <div class="panel" id="train">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">CSV training</p>
+              <h3>Train your own model</h3>
+            </div>
+          </div>
+          <input id="csvFile" type="file" accept=".csv,text/csv">
+          <textarea id="csvText" spellcheck="false" placeholder="Paste CSV here, including a success column."></textarea>
+          <div class="button-row">
+            <button id="downloadSampleButton">Download sample CSV</button>
+            <button class="primary" id="trainButton">Train model</button>
+          </div>
+          <p class="status" id="status">Ready.</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Paper-aligned insights</p>
+              <h3>Feature importance</h3>
+            </div>
+          </div>
+          <div id="importance" class="bars"></div>
+        </div>
+      </section>
+
+      <section class="panel" id="data">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Segmentation</p>
+            <h3>Startup clusters</h3>
+          </div>
+        </div>
+        <div id="clusters" class="cluster-grid"></div>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
